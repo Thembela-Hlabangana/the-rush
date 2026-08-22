@@ -15,7 +15,6 @@
   </section>
 
   <section class="third third--form">
-    <h1>Login</h1>
     <form id="login-form" novalidate>
       <label for="username">Username</label>
       <input type="text" id="username" name="username" autocomplete="username" required />
@@ -34,24 +33,11 @@
   </section>
 
   <section class="third third--links">
-    <button type="button" id="forgot-password-btn" class="btn btn--link">Forgot password</button>
-    <button type="button" id="forgot-username-btn" class="btn btn--link">Forgot username</button>
+    <a href="create-account.html" id="create-account-btn" class="btn btn--link">Create Account</a>
+    <button type="button" id="forgot-password-username-btn" class="btn btn--link">Forgot password/ username</button>
   </section>
 
 </div>
-
-<dialog id="forgot-password-dialog" class="dialog">
-  <form id="forgot-password-form">
-    <h2>Forgot password</h2>
-    <label for="fp-username">Username</label>
-    <input type="text" id="fp-username" required />
-    <p class="message" id="fp-message" aria-live="polite"></p>
-    <div class="dialog-actions">
-      <button type="button" class="btn btn--secondary" data-close-dialog>Cancel</button>
-      <button type="submit" class="btn btn--primary">Send reset link</button>
-    </div>
-  </form>
-</dialog>
 
 <dialog id="forgot-username-dialog" class="dialog">
   <form id="forgot-username-form">

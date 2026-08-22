@@ -83,45 +83,14 @@ async function handleGoogleCredentialResponse(response) {
 initGoogleSignIn();
 
 // ---------------------------------------------------------------------
-// Forgot password dialog
-// ---------------------------------------------------------------------
-const forgotPasswordBtn = document.getElementById('forgot-password-btn');
-const forgotPasswordDialog = document.getElementById('forgot-password-dialog');
-const forgotPasswordForm = document.getElementById('forgot-password-form');
-const fpMessage = document.getElementById('fp-message');
-
-forgotPasswordBtn.addEventListener('click', () => {
-  setMessage(fpMessage, '', null);
-  forgotPasswordForm.reset();
-  forgotPasswordDialog.showModal();
-});
-
-forgotPasswordForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const username = document.getElementById('fp-username').value.trim();
-
-  try {
-    const response = await fetch('/api/forgot-password', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username }),
-    });
-    const data = await response.json();
-    setMessage(fpMessage, data.message, response.ok ? 'success' : 'error');
-  } catch (err) {
-    setMessage(fpMessage, 'Could not reach the server. Is it running?', 'error');
-  }
-});
-
-// ---------------------------------------------------------------------
 // Forgot username dialog
 // ---------------------------------------------------------------------
-const forgotUsernameBtn = document.getElementById('forgot-username-btn');
+const forgotPasswordUsernameBtn = document.getElementById('forgot-password-username-btn');
 const forgotUsernameDialog = document.getElementById('forgot-username-dialog');
 const forgotUsernameForm = document.getElementById('forgot-username-form');
 const fuMessage = document.getElementById('fu-message');
 
-forgotUsernameBtn.addEventListener('click', () => {
+forgotPasswordUsernameBtn.addEventListener('click', () => {
   setMessage(fuMessage, '', null);
   forgotUsernameForm.reset();
   forgotUsernameDialog.showModal();

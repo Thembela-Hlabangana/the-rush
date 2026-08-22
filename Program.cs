@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Security.Cryptography;
 using Google.Apis.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,14 +16,16 @@ var googleClientId = app.Configuration["GoogleAuth:ClientId"];
 app.MapGet("/api/config", () => Results.Ok(new { googleClientId }));
 
 // ---------------------------------------------------------------------
-// DEMO user store only. Replace with a real database + hashed passwords
-// (e.g. ASP.NET Core Identity, or BCrypt.Net) before this goes anywhere
-// near production. Plaintext passwords like this must never ship.
+// DEMO user store only — in-memory, wiped on restart. Replace with a real
+// database before this goes anywhere near production. Passwords are never
+// stored in plaintext: see PasswordHasher below (PBKDF2-HMACSHA256, random
+// per-user salt, 210k iterations per OWASP's 2023 guidance).
 // ---------------------------------------------------------------------
-var demoUsers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+var demoUsers = new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 {
-    ["demo"] = "Password123!"
+    ["demo"] = PasswordHasher.Hash("Password123!")
 };
+var userProfiles = new ConcurrentDictionary<string, UserProfile>(StringComparer.OrdinalIgnoreCase);
 
 app.MapPost("/api/login", (LoginRequest request) =>
 {
@@ -30,8 +34,8 @@ app.MapPost("/api/login", (LoginRequest request) =>
         return Results.BadRequest(new { message = "Username and password are required." });
     }
 
-    if (demoUsers.TryGetValue(request.Username, out var storedPassword) &&
-        storedPassword == request.Password)
+    if (demoUsers.TryGetValue(request.Username, out var storedHash) &&
+        PasswordHasher.Verify(request.Password, storedHash))
     {
         return Results.Ok(new { message = "Login successful." });
     }
@@ -74,14 +78,35 @@ app.MapPost("/api/login/google", async (GoogleLoginRequest request) =>
     }
 });
 
-app.MapPost("/api/forgot-password", (ForgotPasswordRequest request) =>
+app.MapPost("/api/create-account", (CreateAccountRequest request) =>
 {
-    // TODO: look up the account and send a real reset email once you have
-    // a user store and a mail sender wired up.
-    return Results.Ok(new
+    if (string.IsNullOrWhiteSpace(request.Username) ||
+        string.IsNullOrWhiteSpace(request.Name) ||
+        string.IsNullOrWhiteSpace(request.Surname) ||
+        string.IsNullOrWhiteSpace(request.DateOfBirth) ||
+        string.IsNullOrWhiteSpace(request.Password))
     {
-        message = "If that username exists, password reset instructions have been sent."
-    });
+        return Results.BadRequest(new { message = "All fields are required." });
+    }
+
+    if (!DateOnly.TryParse(request.DateOfBirth, out var dateOfBirth) || dateOfBirth > DateOnly.FromDateTime(DateTime.UtcNow))
+    {
+        return Results.BadRequest(new { message = "Enter a valid date of birth." });
+    }
+
+    if (request.Password.Length < 8)
+    {
+        return Results.BadRequest(new { message = "Password must be at least 8 characters." });
+    }
+
+    if (!demoUsers.TryAdd(request.Username, PasswordHasher.Hash(request.Password)))
+    {
+        return Results.Json(new { message = "That username is already taken." }, statusCode: 409);
+    }
+
+    userProfiles[request.Username] = new UserProfile(request.Name, request.Surname, dateOfBirth);
+
+    return Results.Ok(new { message = "Account created. You can now log in." });
 });
 
 app.MapPost("/api/forgot-username", (ForgotUsernameRequest request) =>
@@ -98,5 +123,39 @@ app.Run();
 
 record LoginRequest(string Username, string Password);
 record GoogleLoginRequest(string Credential);
-record ForgotPasswordRequest(string Username);
+record CreateAccountRequest(string Username, string Name, string Surname, string DateOfBirth, string Password);
 record ForgotUsernameRequest(string Email);
+record UserProfile(string Name, string Surname, DateOnly DateOfBirth);
+
+// PBKDF2-HMACSHA256 password hashing with a random per-user salt. Output is
+// "{iterations}.{salt-base64}.{hash-base64}" so verification is self-describing
+// and the iteration count can be raised later without breaking existing hashes.
+static class PasswordHasher
+{
+    const int SaltSizeBytes = 16;
+    const int KeySizeBytes = 32;
+    const int Iterations = 210_000;
+    static readonly HashAlgorithmName Algorithm = HashAlgorithmName.SHA256;
+
+    public static string Hash(string password)
+    {
+        var salt = RandomNumberGenerator.GetBytes(SaltSizeBytes);
+        var key = Rfc2898DeriveBytes.Pbkdf2(password, salt, Iterations, Algorithm, KeySizeBytes);
+        return $"{Iterations}.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(key)}";
+    }
+
+    public static bool Verify(string password, string hashed)
+    {
+        var parts = hashed.Split('.', 3);
+        if (parts.Length != 3 || !int.TryParse(parts[0], out var iterations))
+        {
+            return false;
+        }
+
+        var salt = Convert.FromBase64String(parts[1]);
+        var expectedKey = Convert.FromBase64String(parts[2]);
+        var actualKey = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, Algorithm, expectedKey.Length);
+
+        return CryptographicOperations.FixedTimeEquals(actualKey, expectedKey);
+    }
+}

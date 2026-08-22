@@ -1,6 +1,6 @@
 :root {
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
+  --accent: #dc2626;
+  --accent-hover: #dc2626;
   --text: #1f2330;
   --text-muted: #6b7280;
   --border: #d7dae0;
@@ -45,13 +45,18 @@ body {
 }
 
 .logo {
-  width: 96px;
-  height: 96px;
+  width: 110px;
+  height: 110px;
 }
 
 /* Middle third: username / password / login */
 .third--form {
   background: var(--bg);
+}
+
+.third--form-wide {
+  padding-left: 20%;
+  padding-right: 20%;
 }
 
 .third--form h1 {
@@ -76,7 +81,8 @@ label {
 
 input[type="text"],
 input[type="password"],
-input[type="email"] {
+input[type="email"],
+input[type="date"] {
   width: 100%;
   padding: 10px 12px;
   margin-bottom: 16px;
@@ -90,7 +96,13 @@ input[type="email"] {
 input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .btn {
@@ -173,6 +185,7 @@ input:focus {
 /* Bottom third: forgot password / forgot username */
 .third--links {
   background: var(--surface);
+  justify-content: flex-start;
   gap: 4px;
 }
 

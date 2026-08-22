@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create account</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="login-page">
+
+  <section class="third third--image">
+    <img src="images/the_rush_logo.jpg" alt="The Rush logo" class="logo" />
+  </section>
+
+  <section class="third third--form third--form-wide">
+    <h1>Create account</h1>
+    <form id="create-account-form" novalidate>
+      <label for="ca-username">Username</label>
+      <input type="text" id="ca-username" autocomplete="username" required />
+
+      <label for="ca-name">Name</label>
+      <input type="text" id="ca-name" autocomplete="given-name" required />
+
+      <label for="ca-surname">Surname</label>
+      <input type="text" id="ca-surname" autocomplete="family-name" required />
+
+      <label for="ca-dob">Date of birth</label>
+      <input type="date" id="ca-dob" autocomplete="bday" required />
+
+      <label for="ca-password">Password</label>
+      <input type="password" id="ca-password" autocomplete="new-password" minlength="8" required />
+
+      <label for="ca-confirm-password">Confirm password</label>
+      <input type="password" id="ca-confirm-password" autocomplete="new-password" minlength="8" required />
+
+      <button type="submit" class="btn btn--primary">Create account</button>
+
+      <p class="message" id="ca-message" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="third third--links">
+    <a href="index.html" class="btn btn--link">Back to login</a>
+  </section>
+
+</div>
+
+<script src="create-account.js"></script>
+</body>
+</html>
