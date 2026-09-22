@@ -9,18 +9,14 @@
 </head>
 <body>
 
-<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
-  <span></span><span></span><span></span>
-</button>
-<div id="menu-backdrop" class="menu-backdrop"></div>
-<nav id="side-menu" class="side-menu" aria-hidden="true">
+<nav id="side-menu" class="side-menu">
+  <a href="home.html" class="btn btn--link">Home</a>
   <button type="button" id="about-us-btn" class="btn btn--link">About Us</button>
-  <button type="button" id="help-btn" class="btn btn--link">Help</button>
   <a href="settings.html" class="btn btn--link">Settings</a>
   <button type="button" id="menu-logout-btn" class="btn btn--link">Log out</button>
 </nav>
 
-<div class="login-page">
+<div class="login-page page-with-menu">
 
   <section class="third third--image">
     <img src="images/the_rush_logo.jpg" alt="The Rush logo" class="logo" />
@@ -84,14 +80,6 @@
 <dialog id="about-us-dialog" class="dialog">
   <h2>About Us</h2>
   <p>The Rush is a demo login application built to showcase a modern, secure sign-in flow.</p>
-  <div class="dialog-actions">
-    <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
-  </div>
-</dialog>
-
-<dialog id="help-dialog" class="dialog">
-  <h2>Help</h2>
-  <p>Use the sections below to switch themes, update your profile picture, or change your username and password.</p>
   <div class="dialog-actions">
     <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
   </div>
