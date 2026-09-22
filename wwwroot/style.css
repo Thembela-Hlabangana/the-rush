@@ -256,8 +256,8 @@ button:focus-visible {
 
 /* Avatar */
 .avatar {
-  width: 9.6px;
-  height: 9.6px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
