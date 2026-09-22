@@ -23,7 +23,7 @@
   </section>
 
   <section class="third third--form third--form-wide">
-    <h1>Settings</h1>
+    <h1 class="settings-heading">Settings</h1>
 
     <div class="settings-section">
       <h2>Appearance</h2>
@@ -39,7 +39,9 @@
     <div class="settings-section">
       <h2>Profile picture</h2>
       <img id="avatar-preview" class="avatar" src="images/the_rush_logo.jpg" alt="Profile picture preview" />
-      <input type="file" id="avatar-input" accept="image/*" />
+      <div class="avatar-picker">
+        <input type="file" id="avatar-input" accept="image/*" />
+      </div>
       <div>
         <button type="button" id="avatar-save-btn" class="btn btn--secondary" style="margin-top: 12px;">Save picture</button>
       </div>

@@ -256,15 +256,27 @@ button:focus-visible {
 
 /* Avatar */
 .avatar {
-  width: 96px;
-  height: 96px;
+  width: 9.6px;
+  height: 9.6px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
   margin-bottom: 16px;
 }
 
+.avatar-picker {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
 /* Settings page */
+.third--form h1.settings-heading {
+  font-size: 1.05rem;
+  margin: 0 0 20px;
+  color: var(--accent);
+}
+
 .settings-section {
   width: 100%;
   max-width: 320px;
