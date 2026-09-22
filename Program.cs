@@ -23,7 +23,8 @@ app.MapGet("/api/config", () => Results.Ok(new { googleClientId }));
 // ---------------------------------------------------------------------
 var demoUsers = new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 {
-    ["demo"] = PasswordHasher.Hash("Password123!")
+    ["demo"] = PasswordHasher.Hash("Password123!"),
+    ["user"] = PasswordHasher.Hash("123")
 };
 var userProfiles = new ConcurrentDictionary<string, UserProfile>(StringComparer.OrdinalIgnoreCase);
 

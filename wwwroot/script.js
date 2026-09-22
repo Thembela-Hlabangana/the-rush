@@ -23,6 +23,7 @@ loginForm.addEventListener('submit', async (event) => {
 
     if (response.ok) {
       setMessage(loginMessage, data.message || 'Logged in.', 'success');
+      goHome(username);
     } else {
       setMessage(loginMessage, data.message || 'Login failed.', 'error');
     }
@@ -72,12 +73,20 @@ async function handleGoogleCredentialResponse(response) {
 
     if (result.ok) {
       setMessage(loginMessage, data.message || 'Logged in.', 'success');
+      goHome(data.name || data.email);
     } else {
       setMessage(loginMessage, data.message || 'Google login failed.', 'error');
     }
   } catch (err) {
     setMessage(loginMessage, 'Could not reach the server. Is it running?', 'error');
   }
+}
+
+function goHome(displayName) {
+  sessionStorage.setItem('rushUsername', displayName || '');
+  setTimeout(() => {
+    window.location.href = 'home.html';
+  }, 800);
 }
 
 initGoogleSignIn();
