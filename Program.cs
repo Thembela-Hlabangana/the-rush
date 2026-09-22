@@ -156,6 +156,35 @@ app.MapPost("/api/change-credentials", (ChangeCredentialsRequest request) =>
     return Results.Ok(new { message = "Login details updated.", username = newUsername });
 });
 
+app.MapPost("/api/help-request", (HelpRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name) || string.IsNullOrWhiteSpace(request.UserType))
+    {
+        return Results.BadRequest(new { message = "Name and user type are required." });
+    }
+
+    var isBusiness = string.Equals(request.UserType, "Business", StringComparison.OrdinalIgnoreCase);
+    if (isBusiness && string.IsNullOrWhiteSpace(request.BusinessName))
+    {
+        return Results.BadRequest(new { message = "Business name is required for business accounts." });
+    }
+
+    var wordCount = string.IsNullOrWhiteSpace(request.Reason)
+        ? 0
+        : request.Reason.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+
+    if (wordCount < 30)
+    {
+        return Results.BadRequest(new { message = "Reason for contact must be at least 30 words." });
+    }
+
+    // TODO: route this to a real support inbox/ticketing system once one exists.
+    return Results.Ok(new
+    {
+        message = $"Thanks, {request.Name}! We've received your message and will get back to you soon."
+    });
+});
+
 app.MapPost("/api/forgot-username", (ForgotUsernameRequest request) =>
 {
     // TODO: look up the account by email and send the real username once
@@ -172,6 +201,7 @@ record LoginRequest(string Username, string Password);
 record GoogleLoginRequest(string Credential);
 record CreateAccountRequest(string Username, string Name, string Surname, string DateOfBirth, string Password);
 record ChangeCredentialsRequest(string CurrentUsername, string CurrentPassword, string? NewUsername, string? NewPassword);
+record HelpRequest(string Name, string UserType, string? BusinessName, string Reason);
 record ForgotUsernameRequest(string Email);
 record UserProfile(string Name, string Surname, DateOnly DateOfBirth);
 

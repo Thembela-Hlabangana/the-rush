@@ -94,18 +94,27 @@ label {
 input[type="text"],
 input[type="password"],
 input[type="email"],
-input[type="date"] {
+input[type="date"],
+textarea,
+select {
   width: 100%;
   padding: 10px 12px;
   margin-bottom: 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 1rem;
+  font-family: inherit;
   background: var(--surface);
   color: var(--text);
 }
 
-input:focus {
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);

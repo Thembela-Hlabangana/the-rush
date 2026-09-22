@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Help</title>
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="side-menu" class="side-menu">
+  <a href="home.html" class="btn btn--link">Home</a>
+  <button type="button" id="about-us-btn" class="btn btn--link">About Us</button>
+  <a href="help.html" class="btn btn--link">Help</a>
+  <a href="settings.html" class="btn btn--link">Settings</a>
+  <button type="button" id="menu-logout-btn" class="btn btn--link">Log out</button>
+</nav>
+
+<div class="login-page page-with-menu">
+
+  <section class="third third--image">
+    <img src="images/the_rush_logo.jpg" alt="The Rush logo" class="logo" />
+  </section>
+
+  <section class="third third--form third--form-wide">
+    <h1 class="settings-heading">Help</h1>
+
+    <form id="help-form" novalidate>
+      <label for="help-name">Name</label>
+      <input type="text" id="help-name" autocomplete="name" required />
+
+      <label for="help-user-type">User type</label>
+      <select id="help-user-type" required>
+        <option value="" disabled selected>Select an option</option>
+        <option value="Personal">Personal</option>
+        <option value="Business">Business</option>
+      </select>
+
+      <div id="business-name-row" hidden>
+        <label for="help-business-name">Business name</label>
+        <input type="text" id="help-business-name" />
+      </div>
+
+      <label for="help-reason">Reason for contact (e.g. account, usability) — min. 30 words</label>
+      <textarea id="help-reason" rows="6" required></textarea>
+      <p class="message" id="help-word-count"></p>
+
+      <button type="submit" class="btn btn--primary">Submit</button>
+
+      <p class="message" id="help-message" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+
+</div>
+
+<dialog id="about-us-dialog" class="dialog">
+  <h2>About Us</h2>
+  <p>The Rush is a demo login application built to showcase a modern, secure sign-in flow.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
+  </div>
+</dialog>
+
+<script src="menu.js"></script>
+<script src="help.js"></script>
+</body>
+</html>
