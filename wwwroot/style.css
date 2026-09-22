@@ -272,6 +272,8 @@ button:focus-visible {
 
 /* Settings page */
 .third--form h1.settings-heading {
+  width: 100%;
+  max-width: 320px;
   font-size: 1.05rem;
   margin: 0 0 20px;
   color: var(--accent);
