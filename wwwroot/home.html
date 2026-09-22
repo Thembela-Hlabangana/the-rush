@@ -4,9 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Home</title>
+<script src="theme-init.js"></script>
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
+  <span></span><span></span><span></span>
+</button>
+<div id="menu-backdrop" class="menu-backdrop"></div>
+<nav id="side-menu" class="side-menu" aria-hidden="true">
+  <button type="button" id="about-us-btn" class="btn btn--link">About Us</button>
+  <button type="button" id="help-btn" class="btn btn--link">Help</button>
+  <a href="settings.html" class="btn btn--link">Settings</a>
+  <button type="button" id="menu-logout-btn" class="btn btn--link">Log out</button>
+</nav>
 
 <div class="login-page">
 
@@ -15,16 +27,30 @@
   </section>
 
   <section class="third third--form">
+    <img id="avatar-preview" class="avatar" src="" alt="Profile picture" hidden />
     <h1 id="welcome-heading">Welcome!</h1>
     <p class="message" id="home-message"></p>
   </section>
 
-  <section class="third third--links">
-    <button type="button" id="logout-btn" class="btn btn--link">Log out</button>
-  </section>
-
 </div>
 
+<dialog id="about-us-dialog" class="dialog">
+  <h2>About Us</h2>
+  <p>The Rush is a demo login application built to showcase a modern, secure sign-in flow.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
+  </div>
+</dialog>
+
+<dialog id="help-dialog" class="dialog">
+  <h2>Help</h2>
+  <p>Use Settings from the menu to change your theme, profile picture, username, or password.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
+  </div>
+</dialog>
+
+<script src="menu.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

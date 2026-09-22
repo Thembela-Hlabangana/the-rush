@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings</title>
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
+  <span></span><span></span><span></span>
+</button>
+<div id="menu-backdrop" class="menu-backdrop"></div>
+<nav id="side-menu" class="side-menu" aria-hidden="true">
+  <button type="button" id="about-us-btn" class="btn btn--link">About Us</button>
+  <button type="button" id="help-btn" class="btn btn--link">Help</button>
+  <a href="settings.html" class="btn btn--link">Settings</a>
+  <button type="button" id="menu-logout-btn" class="btn btn--link">Log out</button>
+</nav>
+
+<div class="login-page">
+
+  <section class="third third--image">
+    <img src="images/the_rush_logo.jpg" alt="The Rush logo" class="logo" />
+  </section>
+
+  <section class="third third--form third--form-wide">
+    <h1>Settings</h1>
+
+    <div class="settings-section">
+      <h2>Appearance</h2>
+      <div class="toggle-row">
+        <label for="theme-toggle">Dark mode</label>
+        <label class="switch">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>Profile picture</h2>
+      <img id="avatar-preview" class="avatar" src="images/the_rush_logo.jpg" alt="Profile picture preview" />
+      <input type="file" id="avatar-input" accept="image/*" />
+      <div>
+        <button type="button" id="avatar-save-btn" class="btn btn--secondary" style="margin-top: 12px;">Save picture</button>
+      </div>
+      <p class="message" id="avatar-message" aria-live="polite"></p>
+    </div>
+
+    <div class="settings-section">
+      <h2>Change login details</h2>
+      <form id="credentials-form" novalidate>
+        <label for="current-username">Current username</label>
+        <input type="text" id="current-username" autocomplete="username" required />
+
+        <label for="current-password">Current password</label>
+        <input type="password" id="current-password" autocomplete="current-password" required />
+
+        <label for="new-username">New username</label>
+        <input type="text" id="new-username" autocomplete="username" placeholder="Leave blank to keep current" />
+
+        <label for="new-password">New password</label>
+        <input type="password" id="new-password" autocomplete="new-password" minlength="8" placeholder="Leave blank to keep current" />
+
+        <label for="confirm-new-password">Confirm new password</label>
+        <input type="password" id="confirm-new-password" autocomplete="new-password" minlength="8" placeholder="Leave blank to keep current" />
+
+        <button type="submit" class="btn btn--primary">Save changes</button>
+
+        <p class="message" id="credentials-message" role="alert" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="third third--links">
+    <a href="home.html" class="btn btn--link">Back to home</a>
+  </section>
+
+</div>
+
+<dialog id="about-us-dialog" class="dialog">
+  <h2>About Us</h2>
+  <p>The Rush is a demo login application built to showcase a modern, secure sign-in flow.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
+  </div>
+</dialog>
+
+<dialog id="help-dialog" class="dialog">
+  <h2>Help</h2>
+  <p>Use the sections below to switch themes, update your profile picture, or change your username and password.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--secondary" data-close-dialog>Close</button>
+  </div>
+</dialog>
+
+<script src="menu.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

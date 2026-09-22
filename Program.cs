@@ -110,6 +110,52 @@ app.MapPost("/api/create-account", (CreateAccountRequest request) =>
     return Results.Ok(new { message = "Account created. You can now log in." });
 });
 
+app.MapPost("/api/change-credentials", (ChangeCredentialsRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.CurrentUsername) || string.IsNullOrWhiteSpace(request.CurrentPassword))
+    {
+        return Results.BadRequest(new { message = "Current username and password are required." });
+    }
+
+    if (!demoUsers.TryGetValue(request.CurrentUsername, out var currentHash) ||
+        !PasswordHasher.Verify(request.CurrentPassword, currentHash))
+    {
+        return Results.Json(new { message = "Current username or password is incorrect." }, statusCode: 401);
+    }
+
+    var newUsername = string.IsNullOrWhiteSpace(request.NewUsername) ? request.CurrentUsername : request.NewUsername.Trim();
+    var newPassword = string.IsNullOrWhiteSpace(request.NewPassword) ? null : request.NewPassword;
+
+    if (newPassword != null && newPassword.Length < 8)
+    {
+        return Results.BadRequest(new { message = "New password must be at least 8 characters." });
+    }
+
+    var usernameChanging = !string.Equals(newUsername, request.CurrentUsername, StringComparison.OrdinalIgnoreCase);
+    var newHash = newPassword != null ? PasswordHasher.Hash(newPassword) : currentHash;
+
+    if (usernameChanging)
+    {
+        if (!demoUsers.TryAdd(newUsername, newHash))
+        {
+            return Results.Json(new { message = "That username is already taken." }, statusCode: 409);
+        }
+
+        demoUsers.TryRemove(request.CurrentUsername, out _);
+
+        if (userProfiles.TryRemove(request.CurrentUsername, out var profile))
+        {
+            userProfiles[newUsername] = profile;
+        }
+    }
+    else
+    {
+        demoUsers[request.CurrentUsername] = newHash;
+    }
+
+    return Results.Ok(new { message = "Login details updated.", username = newUsername });
+});
+
 app.MapPost("/api/forgot-username", (ForgotUsernameRequest request) =>
 {
     // TODO: look up the account by email and send the real username once
@@ -125,6 +171,7 @@ app.Run();
 record LoginRequest(string Username, string Password);
 record GoogleLoginRequest(string Credential);
 record CreateAccountRequest(string Username, string Name, string Surname, string DateOfBirth, string Password);
+record ChangeCredentialsRequest(string CurrentUsername, string CurrentPassword, string? NewUsername, string? NewPassword);
 record ForgotUsernameRequest(string Email);
 record UserProfile(string Name, string Surname, DateOnly DateOfBirth);
 
